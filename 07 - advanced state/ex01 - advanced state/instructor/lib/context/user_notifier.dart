@@ -30,6 +30,10 @@ class UserNotifier extends InheritedNotifier<User> {
   // e.g. Theme.of(context) -> goes upwards in the element tree until it finds the theme
   static UserNotifier? maybeOf(BuildContext context) {
     // try to return a UserNotifier instance from context
+    // NOTE: I don't actually need a maybeOf method, and I could replace calling it in of() with
+    //       this line I'm returning here. I'm just choosing to show how stuff usually works in 
+    //       how flutter prebuilts are usually designed - one "maybeOf" method where you might get a thing,
+    //       and one of() method where you *must* get a thing or we'll have a compiler-level crash.
     return context.dependOnInheritedWidgetOfExactType<UserNotifier>();
   }
 
@@ -40,7 +44,7 @@ class UserNotifier extends InheritedNotifier<User> {
     if (userNotifier == null || userNotifier.notifier == null) {
       throw StateError('UserNotifier: No inherited UserNotifier found in context.');
     }
-    // 3. if we do, return the notifier
+    // 3. if we do, return the user (scroll back up to constructor if you're not sure where .notifier comes from)
     return userNotifier.notifier!; 
     // I tell the compiler 'trust me bro! this won't be null', because I'm throwing prior to this if it is null 
   }

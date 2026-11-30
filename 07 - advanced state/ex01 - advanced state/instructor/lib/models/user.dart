@@ -1,4 +1,12 @@
 import 'package:flutter/material.dart';
+/* Notice how this never changes despite changing *how* we share state!
+   We never need to touch this, whether we're doing:
+
+   1. lifted state                (v1)
+   2. context / InheritedWidget   (v2)
+   3. publisher/subscriber        (v3)
+*/
+
 
 // make User class extend ChangeNotifier, giving us access to notifyListeners()
 class User extends ChangeNotifier {
